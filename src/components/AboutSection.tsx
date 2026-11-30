@@ -19,11 +19,8 @@ export function AboutSection() {
             <img
               src="/logo-gold.png"
               alt="AVYAAVATI REALTORS"
-              className="h-16 w-auto object-contain drop-shadow-[0_4px_16px_rgba(224,176,100,0.3)]"
+              className="h-20 w-auto object-contain drop-shadow-[0_4px_16px_rgba(224,176,100,0.3)]"
             />
-            <div className="mt-2 text-[10px] font-semibold uppercase tracking-widest text-gold-300">
-              Fostering Trust, Transparency &amp; Value
-            </div>
           </div>
         </Reveal>
 

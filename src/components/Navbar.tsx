@@ -87,12 +87,8 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-8xl items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="flex items-center gap-4 xl:gap-5">
+        <div className="flex items-center">
           <BrandLogo variant="navbar" />
-          <div className="hidden h-7 w-px bg-gold-300/30 2xl:block" />
-          <div className="hidden text-[10px] font-semibold uppercase tracking-widest text-gold-300 2xl:block">
-            Fostering Trust, Transparency &amp; Value
-          </div>
         </div>
 
         {/* Desktop nav */}

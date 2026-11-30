@@ -30,7 +30,7 @@ export function BrandLogo({
           <img
             src="/logo-gold.png"
             alt="AVYAAVATI REALTORS — Fostering Trust Transparency and Value"
-            className={`h-24 sm:h-28 w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${imgClassName}`}
+            className={`h-24 sm:h-28 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_20px_rgba(224,176,100,0.2)] ${imgClassName}`}
           />
         </div>
       </Link>
@@ -43,31 +43,20 @@ export function BrandLogo({
         <img
           src="/logo-symbol.png"
           alt="AVYAAVATI REALTORS Emblem"
-          className={`h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-110 ${imgClassName}`}
+          className={`h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_2px_10px_rgba(224,176,100,0.3)] ${imgClassName}`}
         />
       </Link>
     );
   }
 
-  // Default 'navbar' variant
+  // Default 'navbar' variant: Authentic official logo as-is without fragmented text
   return (
-    <Link to="/" className={`flex items-center gap-3 group ${className}`}>
+    <Link to="/" className={`flex items-center group py-0.5 ${className}`}>
       <img
-        src="/logo-symbol.png"
+        src="/logo-gold.png"
         alt="AVYAAVATI REALTORS"
-        className="h-11 w-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(224,176,100,0.3)]"
+        className={`h-12 sm:h-14 xl:h-[3.65rem] w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_12px_rgba(224,176,100,0.25)] ${imgClassName}`}
       />
-      <div className="leading-none">
-        <div className="font-serif text-xl sm:text-2xl font-bold tracking-wider text-ivory group-hover:text-gold-200 transition-colors">
-          AVYAAVATI
-        </div>
-        <div className="mt-1 text-[9px] font-semibold uppercase tracking-[0.25em] text-gold-300">
-          REALTORS
-        </div>
-        <div className="mt-0.5 hidden sm:block text-[7.5px] font-medium uppercase tracking-widest text-mist/60">
-          Residential • Commercial • Industrial
-        </div>
-      </div>
     </Link>
   );
 }
