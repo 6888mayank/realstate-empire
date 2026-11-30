@@ -86,17 +86,17 @@ export function Navbar() {
           : 'bg-navy-900/60 backdrop-blur-sm py-4'
       }`}
     >
-      <div className="mx-auto flex max-w-8xl items-center justify-between px-5 lg:px-10">
-        <div className="flex items-center gap-5">
+      <div className="mx-auto flex max-w-8xl items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="flex items-center gap-4 xl:gap-5">
           <BrandLogo variant="navbar" />
-          <div className="hidden h-8 w-px bg-gold-300/30 xl:block" />
-          <div className="hidden text-[10px] font-semibold uppercase tracking-widest text-gold-300 xl:block">
+          <div className="hidden h-7 w-px bg-gold-300/30 2xl:block" />
+          <div className="hidden text-[10px] font-semibold uppercase tracking-widest text-gold-300 2xl:block">
             Fostering Trust, Transparency &amp; Value
           </div>
         </div>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center lg:flex lg:gap-1.5 xl:gap-2.5 2xl:gap-3.5">
           {NAV_ITEMS.map((item) => {
             const isActive =
               item.href === '/'
@@ -112,23 +112,25 @@ export function Navbar() {
               >
                 <Link
                   to={item.href}
-                  className={`group flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive ? 'text-gold-300 font-semibold' : 'text-mist hover:text-gold-300'
+                  className={`group flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12.5px] xl:text-[13px] font-medium tracking-[0.02em] transition-all duration-200 ${
+                    isActive
+                      ? 'bg-gold-300/10 text-gold-300 font-semibold'
+                      : 'text-mist hover:bg-white/[0.04] hover:text-gold-200'
                   }`}
                 >
                   <span className="relative">
                     {item.label}
                     <span
-                      className={`absolute -bottom-1 left-0 h-px bg-gold-300 transition-all duration-300 ${
+                      className={`absolute -bottom-1 left-0 h-0.5 bg-gold-300 transition-all duration-300 ${
                         isActive ? 'w-full' : 'w-0 group-hover:w-full'
                       }`}
                     />
                   </span>
                   {item.hasDropdown && (
                     <ChevronDown
-                      size={14}
+                      size={12}
                       className={`transition-transform duration-300 ${
-                        openDropdown === item.label ? 'rotate-180 text-gold-300' : ''
+                        openDropdown === item.label ? 'rotate-180 text-gold-300' : 'opacity-70'
                       }`}
                     />
                   )}
@@ -141,12 +143,12 @@ export function Navbar() {
                         : 'invisible opacity-0 translate-y-2'
                     }`}
                   >
-                    <div className="min-w-56 overflow-hidden rounded-xl border border-gold-300/15 bg-navy-800/98 p-2 shadow-2xl backdrop-blur-md">
+                    <div className="min-w-52 overflow-hidden rounded-xl border border-gold-300/20 bg-navy-900/98 p-1.5 shadow-2xl backdrop-blur-md">
                       {item.children.map((child) => (
                         <Link
                           key={child.label}
                           to={child.href}
-                          className="block rounded-lg px-3 py-2.5 text-sm text-mist transition-colors hover:bg-navy-700 hover:text-gold-300"
+                          className="block rounded-lg px-3 py-2 text-xs xl:text-[13px] text-mist transition-colors hover:bg-navy-800 hover:text-gold-300"
                         >
                           {child.label}
                         </Link>
@@ -162,11 +164,11 @@ export function Navbar() {
         <div className="hidden lg:block">
           <Link
             to="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-gold-300 px-5 py-2.5 text-sm font-semibold text-navy-900 transition-all duration-300 hover:bg-gold-200 hover:shadow-[0_0_24px_rgba(224,176,100,0.4)]"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-gold-300 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-navy-900 transition-all duration-300 hover:bg-gold-200 hover:shadow-[0_0_20px_rgba(224,176,100,0.4)]"
           >
             Enquire Now
             <ArrowRight
-              size={16}
+              size={14}
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
