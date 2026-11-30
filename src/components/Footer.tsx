@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Linkedin, Facebook, ArrowRight, MapPin } from 'lucide-react';
 import { CORPORATE_OFFICE } from '@/data/constants';
-import { BrandLogo } from '@/components/BrandLogo';
 
 const COLUMNS = [
   {
@@ -73,81 +72,33 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Main footer */}
+      {/* Main footer link columns */}
       <div className="mx-auto max-w-8xl px-5 py-14 lg:px-10">
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* Brand & Corporate Details */}
-          <div className="lg:col-span-5">
-            <h3 className="font-serif text-2xl font-bold tracking-wider text-ivory">
-              AVYAAVATI REALTORS
-            </h3>
-
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mist">
-              Creating meaningful real estate experiences through transparency, professional
-              guidance and thoughtfully curated property opportunities across Gurugram and Delhi-NCR.
-            </p>
-
-            {/* Tagline */}
-            <div className="mt-4 inline-block rounded-lg border-l-2 border-gold-300 bg-navy-800/60 px-4 py-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold-300">
-                Fostering Trust, Transparency &amp; Value
-              </span>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:grid-cols-4 max-w-6xl mx-auto">
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h4 className="text-xs font-semibold uppercase tracking-widest text-gold-300">
+                {col.title}
+              </h4>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.href}
+                      className="text-sm text-mist transition-colors hover:text-gold-300"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            {/* Corporate Address Block */}
-            <div className="mt-4 rounded-xl border border-navy-700/80 bg-navy-800/60 p-4 max-w-md">
-              <div className="flex items-start gap-3">
-                <MapPin size={18} className="text-gold-300 shrink-0 mt-0.5" />
-                <div className="text-xs leading-relaxed">
-                  <div className="font-semibold text-ivory">Corporate Office:</div>
-                  <div className="text-mist mt-0.5">{CORPORATE_OFFICE.fullAddress}</div>
-                  <div className="mt-2 text-[11px] text-emerald-400 font-medium">
-                    Currently Operational in Gurugram (Delhi-NCR) • Pan-India Expansion Pipeline
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 flex gap-3">
-              {[Instagram, Linkedin, Facebook].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  aria-label="Social link"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-600/60 text-mist transition-all duration-300 hover:border-gold-300 hover:bg-gold-300/10 hover:text-gold-300"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Link columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
-            {COLUMNS.map((col) => (
-              <div key={col.title}>
-                <h4 className="text-xs font-semibold uppercase tracking-widest text-gold-300">
-                  {col.title}
-                </h4>
-                <ul className="mt-4 space-y-2.5">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        to={link.href}
-                        className="text-sm text-mist transition-colors hover:text-gold-300"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
 
-        {/* Bottom Centered Brand Logo & Legal */}
+        {/* Bottom Centered Brand Logo, Corporate Address & Legal */}
         <div className="mt-14 border-t border-navy-700/60 pt-10 flex flex-col items-center justify-center text-center">
+          {/* Logo */}
           <Link to="/" className="inline-block group mb-6">
             <img
               src="/logo-gold.png"
@@ -155,6 +106,34 @@ export function Footer() {
               className="h-28 sm:h-36 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_24px_rgba(224,176,100,0.25)]"
             />
           </Link>
+
+          {/* Content in pink: Corporate Office Address Block - Centre Aligned below Logo */}
+          <div className="mb-6 rounded-2xl border border-navy-700/80 bg-navy-800/60 p-5 max-w-xl text-center shadow-sm">
+            <div className="flex items-center justify-center gap-2 text-xs font-semibold text-gold-300">
+              <MapPin size={16} className="text-gold-300" />
+              <span>Corporate Office:</span>
+            </div>
+            <div className="mt-1.5 text-xs leading-relaxed text-mist">
+              {CORPORATE_OFFICE.fullAddress}
+            </div>
+            <div className="mt-2.5 inline-block text-[11px] text-emerald-400 font-medium">
+              Currently Operational in Gurugram (Delhi-NCR) • Pan-India Expansion Pipeline
+            </div>
+          </div>
+
+          {/* Social Links */}
+          <div className="mb-6 flex gap-3 justify-center">
+            {[Instagram, Linkedin, Facebook].map((Icon, i) => (
+              <a
+                key={i}
+                href="#"
+                aria-label="Social link"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-navy-600/60 text-mist transition-all duration-300 hover:border-gold-300 hover:bg-gold-300/10 hover:text-gold-300"
+              >
+                <Icon size={18} />
+              </a>
+            ))}
+          </div>
 
           {/* Legal */}
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
