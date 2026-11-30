@@ -157,12 +157,18 @@ export function InvestmentPage() {
               Discuss your capital deployment horizon, target yields, and geographic preferences with our
               senior advisory team under strict non-disclosure.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to="/investors"
+                className="inline-flex items-center gap-2 rounded-full bg-navy-800 px-8 py-3.5 text-sm font-semibold text-ivory transition-all hover:bg-navy-700 hover:shadow-lg"
+              >
+                Access Investors Desk &amp; Register Mandate <ArrowRight size={16} />
+              </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-navy-800 px-8 py-3.5 text-sm font-semibold text-ivory transition-all hover:bg-navy-700"
+                className="inline-flex items-center gap-2 rounded-full border border-navy-800/30 px-7 py-3.5 text-sm font-semibold text-navy-800 transition-all hover:bg-navy-800/10"
               >
-                Schedule Private Consultation <ArrowRight size={16} />
+                Schedule Direct Consultation
               </Link>
             </div>
           </Reveal>

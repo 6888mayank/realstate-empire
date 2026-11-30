@@ -49,13 +49,13 @@ export function BrandLogo({
     );
   }
 
-  // Default 'navbar' variant: Authentic official logo as-is without fragmented text
+  // Default 'navbar' variant: Broad, high-resolution horizontal lockup that stays sharp & clear
   return (
     <Link to="/" className={`flex items-center group py-0.5 ${className}`}>
       <img
-        src="/logo-gold.png"
+        src="/logo-horizontal.png"
         alt="AVYAAVATI REALTORS"
-        className={`h-12 sm:h-14 xl:h-[3.65rem] w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_12px_rgba(224,176,100,0.25)] ${imgClassName}`}
+        className={`h-11 sm:h-12 xl:h-[3.35rem] w-auto max-w-[210px] sm:max-w-[240px] xl:max-w-[270px] object-contain transition-transform duration-300 group-hover:scale-[1.03] drop-shadow-[0_2px_14px_rgba(224,176,100,0.3)] ${imgClassName}`}
       />
     </Link>
   );

@@ -41,6 +41,7 @@ const NAV_ITEMS: NavItem[] = [
     href: '/investment',
     hasDropdown: true,
     children: [
+      { label: 'Investors Desk & Opportunities', href: '/investors' },
       { label: 'Pre-Leased Commercial', href: '/investment' },
       { label: 'Growth Corridors', href: '/investment' },
       { label: 'Investment Due Diligence', href: '/investment' },

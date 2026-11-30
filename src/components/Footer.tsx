@@ -35,6 +35,7 @@ const COLUMNS = [
   {
     title: 'Advisory & Markets',
     links: [
+      { label: 'Investors Desk', href: '/investors' },
       { label: 'Investment Yields', href: '/investment' },
       { label: 'Gurugram & Corridors', href: '/locations' },
       { label: 'Insights & Blog', href: '/insights' },
@@ -75,15 +76,18 @@ export function Footer() {
       {/* Main footer */}
       <div className="mx-auto max-w-8xl px-5 py-14 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* Brand */}
+          {/* Brand & Corporate Details */}
           <div className="lg:col-span-5">
-            <BrandLogo variant="footer" />
+            <h3 className="font-serif text-2xl font-bold tracking-wider text-ivory">
+              AVYAAVATI REALTORS
+            </h3>
 
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-mist">
               Creating meaningful real estate experiences through transparency, professional
-              guidance and thoughtfully curated property opportunities.
+              guidance and thoughtfully curated property opportunities across Gurugram and Delhi-NCR.
             </p>
 
+            {/* Tagline */}
             <div className="mt-4 inline-block rounded-lg border-l-2 border-gold-300 bg-navy-800/60 px-4 py-2">
               <span className="text-xs font-semibold uppercase tracking-widest text-gold-300">
                 Fostering Trust, Transparency &amp; Value
@@ -91,7 +95,7 @@ export function Footer() {
             </div>
 
             {/* Corporate Address Block */}
-            <div className="mt-5 rounded-xl border border-navy-700/80 bg-navy-800/60 p-4 max-w-md">
+            <div className="mt-4 rounded-xl border border-navy-700/80 bg-navy-800/60 p-4 max-w-md">
               <div className="flex items-start gap-3">
                 <MapPin size={18} className="text-gold-300 shrink-0 mt-0.5" />
                 <div className="text-xs leading-relaxed">
@@ -142,21 +146,32 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Legal */}
-        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-navy-700/60 pt-6">
-          {LEGAL.map((l) => (
-            <span
-              key={l}
-              className="text-xs text-mist/80 cursor-pointer hover:text-gold-300 transition-colors"
-            >
-              {l}
-            </span>
-          ))}
-        </div>
+        {/* Bottom Centered Brand Logo & Legal */}
+        <div className="mt-14 border-t border-navy-700/60 pt-10 flex flex-col items-center justify-center text-center">
+          <Link to="/" className="inline-block group mb-6">
+            <img
+              src="/logo-gold.png"
+              alt="AVYAAVATI REALTORS — Fostering Trust, Transparency and Value"
+              className="h-28 sm:h-36 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_24px_rgba(224,176,100,0.25)]"
+            />
+          </Link>
 
-        {/* Copyright */}
-        <div className="mt-6 text-xs text-mist/60">
-          © {new Date().getFullYear()} AVYAAVATI REALTORS PRIVATE LIMITED. All Rights Reserved.
+          {/* Legal */}
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {LEGAL.map((l) => (
+              <span
+                key={l}
+                className="text-xs text-mist/80 cursor-pointer hover:text-gold-300 transition-colors"
+              >
+                {l}
+              </span>
+            ))}
+          </div>
+
+          {/* Copyright */}
+          <div className="mt-4 text-xs text-mist/60">
+            © {new Date().getFullYear()} AVYAAVATI REALTORS PRIVATE LIMITED. All Rights Reserved.
+          </div>
         </div>
       </div>
     </footer>
