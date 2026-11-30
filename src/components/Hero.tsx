@@ -87,9 +87,9 @@ export function Hero() {
       {/* Background image with cinematic overlay */}
       <div className="absolute inset-0">
         <img
-          src="/hero-bg.jpg"
-          alt="AVYAAVATI REALTORS Luxury Residential Towers at Dusk"
-          className="h-full w-full object-cover object-center scale-105 transition-transform duration-1000"
+          src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2400&q=80"
+          alt="Modern luxury villa at dusk with warm golden interior lighting"
+          className="h-full w-full object-cover object-center"
           loading="eager"
         />
         <div className="absolute inset-0 hero-overlay" />
