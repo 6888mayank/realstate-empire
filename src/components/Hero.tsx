@@ -98,25 +98,10 @@ export function Hero() {
       {/* Main Content Area */}
       <div className="relative z-10 mx-auto flex w-full max-w-8xl flex-col px-5 pt-32 sm:pt-36 lg:px-10 lg:pt-40">
         <div className="max-w-3xl">
-          {/* Intro with gold emblem & line */}
-          <div className="animate-fade-in flex items-center gap-3.5 opacity-0" style={{ animationDelay: '0.2s' }}>
-            <img
-              src="/logo-symbol.png"
-              alt="AVYAAVATI Emblem"
-              className="h-10 w-10 object-contain drop-shadow-[0_2px_12px_rgba(224,176,100,0.4)]"
-            />
-            <div className="flex items-center gap-2">
-              <span className="h-px w-6 bg-gold-300" />
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold-300">
-                AVYAAVATI REALTORS • GURUGRAM
-              </span>
-            </div>
-          </div>
-
           {/* Main heading */}
           <h1
-            className="animate-fade-up mt-6 font-serif text-5xl leading-[1.05] text-ivory opacity-0 sm:text-6xl lg:text-7xl"
-            style={{ animationDelay: '0.4s' }}
+            className="animate-fade-up font-serif text-5xl leading-[1.05] text-ivory opacity-0 sm:text-6xl lg:text-7xl"
+            style={{ animationDelay: '0.3s' }}
           >
             Find a Property That
             <br />
